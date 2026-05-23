@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Conversar com o Joãozinho</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:
+      linear-gradient(135deg,#0f172a,#1e3a8a);
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    .container{
+      width:95%;
+      height:95vh;
+      background:white;
+      border-radius:30px;
+      overflow:hidden;
+      display:flex;
+      box-shadow:0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    /* MENU LATERAL */
+
+    .sidebar{
+      width:320px;
+      background:linear-gradient(180deg,#1d4ed8,#2563eb);
+      color:white;
+      padding:30px 25px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .perfil{
+      text-align:center;
+    }
+
+    .perfil img{
+      width:140px;
+      height:140px;
+      object-fit:cover;
+      border-radius:50%;
+      border:5px solid white;
+      margin-bottom:20px;
+    }
+
+    .perfil h1{
+      font-size:34px;
+      margin-bottom:10px;
+    }
+
+    .perfil p{
+      opacity:0.9;
+      line-height:1.6;
+      font-size:16px;
+    }
+
+    .menu{
+      margin-top:40px;
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    .menu button{
+      padding:16px;
+      border:none;
+      border-radius:15px;
+      background:rgba(255,255,255,0.15);
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+      text-align:left;
+    }
+
+    .menu button:hover{
+      background:white;
+      color:#1d4ed8;
+      transform:translateX(5px);
+    }
+
+    .rodape{
+      font-size:14px;
+      opacity:0.8;
+      text-align:center;
+    }
+
+    /* CHAT */
+
+    .chat-area{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      background:#f1f5f9;
+    }
+
+    .chat-topo{
+      background:white;
+      padding:25px;
+      border-bottom:1px solid #dbe4f0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .chat-topo h2{
+      font-size:30px;
+      color:#1e293b;
+    }
+
+    .chat-topo span{
+      color:#2563eb;
+      font-weight:bold;
+    }
+
+    .chat-box{
+      flex:1;
+      padding:35px;
+      overflow-y:auto;
+    }
+
+    .mensagem{
+      max-width:75%;
+      padding:18px;
+      border-radius:20px;
+      margin-bottom:20px;
+      line-height:1.7;
+      font-size:16px;
+      animation:aparecer .3s ease;
+    }
+
+    .ia{
+      background:white;
+      color:#111827;
+      border-top-left-radius:5px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .usuario{
+      background:#2563eb;
+      color:white;
+      margin-left:auto;
+      border-top-right-radius:5px;
+    }
+
+    .atalhos{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-top:25px;
+    }
+
+    .atalhos button{
+      background:#dbeafe;
+      border:none;
+      padding:14px 18px;
+      border-radius:12px;
+      color:#1d4ed8;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:15px;
+      font-weight:bold;
+    }
+
+    .atalhos button:hover{
+      background:#2563eb;
+      color:white;
+      transform:scale(1.05);
+    }
+
+    .input-area{
+      background:white;
+      padding:25px;
+      display:flex;
+      gap:15px;
+      border-top:1px solid #dbe4f0;
+    }
+
+    .input-area input{
+      flex:1;
+      border:none;
+      background:#f1f5f9;
+      padding:18px;
+      border-radius:15px;
+      font-size:16px;
+      outline:none;
+    }
+
+    .input-area button{
+      background:#2563eb;
+      border:none;
+      color:white;
+      padding:18px 28px;
+      border-radius:15px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .input-area button:hover{
+      background:#1d4ed8;
+      transform:scale(1.05);
+    }
+
+    @keyframes aparecer{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:900px){
+
+      .container{
+        flex-direction:column;
+        height:100vh;
+        width:100%;
+        border-radius:0;
+      }
+
+      .sidebar{
+        width:100%;
+        height:auto;
+      }
+
+      .perfil img{
+        width:100px;
+        height:100px;
+      }
+
+      .perfil h1{
+        font-size:28px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- MENU -->
+
+  <div class="sidebar">
+
+    <div>
+
+      <div class="perfil">
+        
+
+        <h1>Conversar com o Joãozinho</h1>
+
+        <p>
+          Assistente virtual do Portal da Transparência.
+          Tire dúvidas, encontre informações públicas e tenha acesso rápido aos serviços.
+        </p>
+      </div>
+
+      <div class="menu">
+
+        <button onclick="atalho('Como acessar os gastos públicos?')">
+          📊 Gastos Públicos
+        </button>
+
+        <button onclick="atalho('Onde encontro salários da prefeitura?')">
+          💰 Salários
+        </button>
+
+        <button onclick="atalho('Como denunciar irregularidades?')">
+          🚨 Denúncias
+        </button>
+
+        <button onclick="atalho('O que é transparência ativa?')">
+          📢 Transparência Ativa
+        </button>
+
+        <button onclick="atalho('Como acessar contratos públicos?')">
+          📄 Contratos
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="rodape">
+      Portal Transparente • Acessível para todos
+    </div>
+
+  </div>
+
+  <!-- CHAT -->
+
+  <div class="chat-area">
+
+    <div class="chat-topo">
+      <h2>Chat de Atendimento</h2>
+
+      <span>🟢 Online</span>
+    </div>
+
+    <div class="chat-box" id="chat">
+
+      <div class="mensagem ia">
+        👋 Olá! Eu sou o Joãozinho IA.<br><br>
+
+        Estou aqui para ajudar você a navegar pelo Portal da Transparência de maneira simples, rápida e acessível.
+      </div>
+
+      <div class="atalhos">
+
+        <button onclick="atalho('Como acessar obras públicas?')">
+          Obras Públicas
+        </button>
+
+        <button onclick="atalho('Como acessar licitações?')">
+          Licitações
+        </button>
+
+        <button onclick="atalho('Como acessar despesas?')">
+          Despesas
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="input-area">
+
+      <input
+      type="text"
+      id="mensagem"
+      placeholder="Digite sua dúvida aqui...">
+
+      <button onclick="enviarMensagem()">
+        Enviar
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  const chat = document.getElementById("chat");
+
+  function adicionarMensagem(texto,tipo){
+
+    const div = document.createElement("div");
+
+    div.classList.add("mensagem",tipo);
+
+    div.innerHTML = texto;
+
+    chat.appendChild(div);
+
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function respostaIA(texto){
+
+    let resposta =
+    "🤖 Obrigado pela sua pergunta! Em breve o Joãozinho IA terá respostas ainda mais completas.";
+
+    if(texto.includes("gastos")){
+      resposta =
+      "📊 Você pode acessar os gastos públicos na aba de despesas do Portal da Transparência.";
+    }
+
+    else if(texto.includes("salários")){
+      resposta =
+      "💰 Os salários dos servidores estão disponíveis na área de folha de pagamento.";
+    }
+
+    else if(texto.includes("denunciar")){
+      resposta =
+      "🚨 Você pode denunciar irregularidades pela Ouvidoria Municipal.";
+    }
+
+    else if(texto.includes("transparência")){
+      resposta =
+      "📢 Transparência ativa é quando a prefeitura divulga informações importantes sem precisar de solicitação.";
+    }
+
+    else if(texto.includes("contratos")){
+      resposta =
+      "📄 Os contratos públicos ficam disponíveis na área de contratos e licitações.";
+    }
+
+    else if(texto.includes("licitações")){
+      resposta =
+      "📑 As licitações podem ser acessadas no menu principal do portal.";
+    }
+
+    else if(texto.includes("despesas")){
+      resposta =
+      "💳 As despesas públicas mostram todos os pagamentos realizados pela prefeitura.";
+    }
+
+    else if(texto.includes("obras")){
+      resposta =
+      "🏗️ As obras públicas possuem informações sobre valores, andamento e empresas responsáveis.";
+    }
+
+    setTimeout(() => {
+      adicionarMensagem(resposta,"ia");
+    },700);
+
+  }
+
+  function enviarMensagem(){
+
+    const input =
+    document.getElementById("mensagem");
+
+    const texto =
+    input.value.trim();
+
+    if(texto === "") return;
+
+    adicionarMensagem(texto,"usuario");
+
+    respostaIA(texto.toLowerCase());
+
+    input.value = "";
+  }
+
+  function atalho(texto){
+
+    adicionarMensagem(texto,"usuario");
+
+    respostaIA(texto.toLowerCase());
+
+  }
+
+</script>
+
+</body>
+</html>
